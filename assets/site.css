@@ -114,7 +114,7 @@ html, body { overflow-x: clip; }
   border: 2px solid var(--lily); border-radius: 50%;
   pointer-events: none;
 }
-.hello { position: absolute; z-index: 6; right: 5%; bottom: 12%; width: min(330px, 30vw); transform: rotate(1.5deg); }
+.hello { position: absolute; z-index: 6; right: 5%; bottom: 12%; width: min(370px, 32vw); transform: rotate(1.5deg); }
 .hello .pane { display: flex; flex-direction: column; gap: 10px; }
 .hello p { margin: 0; font-size: 14px; }
 
@@ -459,3 +459,16 @@ a.btn { text-decoration: none; display: inline-block; }
 #w-aboutme .pane > * + * { margin-top: 12px; }
 #w-aboutme .pane > .me-photo { margin-top: 2px; }
 #w-aboutme .pane > .eyebrow + p { margin-top: 10px; }
+
+/* goals.txt lives in About now: column 1, under about_me */
+.about .w-goals { grid-column: 1; transform: rotate(.7deg); align-self: start; }
+.about .bul.goals { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; }
+.about .bul.goals li { font-size: 14px; line-height: 1.5; }
+.about .bul.goals li::marker { color: var(--berry-deep); }
+@media (min-width: 861px) {
+  .about .w-main  { grid-column: 1; grid-row: 2; }
+  .about .w-goals { grid-column: 1; grid-row: 3; }
+  .about .w-facts { grid-column: 2; grid-row: 2; align-self: start; }
+  .about .w-now   { grid-column: 2; grid-row: 3; }
+  .about .mini    { grid-row: 4; }
+}

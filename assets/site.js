@@ -27,13 +27,14 @@
   // Links used in more than one window
   const LINKEDIN = "https://www.linkedin.com/in/rachel-y-li/";
   const RESUME_PDF = "assets/Rachel_Li_Resume.pdf";
+  const RESUME_DOCX = "assets/Rachel_Li_Resume.docx";
   const job = (when, title, org, place, bullets) =>
     `<li><span class="when">${when}</span><span><b>${title}</b>, ${org}${place ? ` <span class="place">· ${place}</span>` : ""}<ul class="bul">${bullets.map(b => `<li>${b}</li>`).join("")}</ul></span></li>`;
   const linkedinBody = `<h3>LinkedIn</h3>
     <div class="li-badge"><div class="badge-base LI-profile-badge" data-locale="en_US" data-size="medium" data-theme="light" data-type="VERTICAL" data-vanity="rachel-y-li" data-version="v1"></div></div>
     <div class="actions"><a class="btn primary" href="${LINKEDIN}" target="_blank" rel="noopener">View my profile &#8599;</a></div>`;
   const resumeBody = `<h3>Resume</h3><p>My resume, summarizing my work experience, projects, and skills.</p>
-    <div class="actions"><a class="btn primary" href="${RESUME_PDF}" target="_blank" rel="noopener">Open resume &#8599;</a><a class="btn" href="${RESUME_PDF}" download>Download</a></div>`;
+    <div class="actions"><a class="btn primary" href="${RESUME_PDF}" target="_blank" rel="noopener">Open resume &#8599;</a><a class="btn" href="${RESUME_PDF}" download>Download PDF</a><a class="btn" href="${RESUME_DOCX}" download>Download Word</a></div>`;
 
   // AI in Marketing (33:630:488) slide decks, all built on Alani Nu, in the order they were made.
   // Each deck plays its slide images (assets/decks/<key>/01.jpg ...) inside its window.
@@ -53,15 +54,6 @@
   ].map(d => ({ ...d, id: `an-${d.key}`, type: "ppt", view: "deck", wide: true, kicker: "AI IN MARKETING",
                 slides: d.n ? Array.from({ length: d.n }, (_, i) => `assets/decks/${d.key}/${String(i + 1).padStart(2, "0")}.jpg`) : [],
                 liner: { COURSE: AIM_COURSE, SEMESTER: "Fall 2026", BRAND: "Alani Nu" } }));
-
-  // Photos from the Jukebox Blog (hosted on Wix, shown on the live site)
-  const WIX = "https://static.wixstatic.com/media/";
-  const JUKEBOX_PHOTOS = [
-    { src: WIX + "97b82d_4ccb1da48c5a47d2b03373c013285efe~mv2.png/v1/crop/x_0,y_0,w_964,h_1280/fill/w_747,h_992,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/jukebox-4601812_1280.png", caption: "The blog's jukebox header", href: "https://rachelyjli.wixsite.com/jukeboxblog" },
-    { src: WIX + "97b82d_344e535229c04b9590d9636d30383a68~mv2.jpg/v1/fill/w_440,h_341,fp_0.50_0.50,q_90,enc_avif,quality_auto/97b82d_344e535229c04b9590d9636d30383a68~mv2.webp", caption: "track.1 - about me", href: "https://rachelyjli.wixsite.com/jukeboxblog/post/track-1-about-me" },
-    { src: WIX + "97b82d_02d2ae56a10547238285d5bc1f28279a~mv2.png/v1/fill/w_292,h_219,fp_0.50_0.50,q_95,enc_avif,quality_auto/97b82d_02d2ae56a10547238285d5bc1f28279a~mv2.webp", caption: "track.13 - how to drive the nj way", href: "https://rachelyjli.wixsite.com/jukeboxblog/post/track-13-how-to-drive-the-nj-way" },
-    { src: WIX + "97b82d_882ec736e2ca4776a3302d9dba762c77~mv2.jpg/v1/fill/w_292,h_219,fp_0.50_0.50,q_90,enc_avif,quality_auto/97b82d_882ec736e2ca4776a3302d9dba762c77~mv2.webp", caption: "track.9 - jukebox stories (twitch streaming) · photo by Ella Don on Unsplash", href: "https://rachelyjli.wixsite.com/jukeboxblog/post/track-9-jukebox-stories-twitch-streaming" }
-  ];
 
   const PAGES = [
     { id: "home", name: "home" },
@@ -107,15 +99,28 @@
         <dt>LANGUAGES</dt><dd class="tags"><span class="tag">French (conversational)</span><span class="tag">Korean (conversational)</span></dd>
         </dl><p class="note">* coursework</p>` },
       { id: "certificates", file: "certificates.txt", type: "txt", body: `<h3>Certificates</h3><ul class="lines">
-        <li><span class="when">CITI</span><span><b>Human Behavior Research Certificate</b></span></li>
-        </ul>` },
-      { id: "goals", file: "goals.txt", type: "txt", body: `<h3>Goals</h3><ul class="bul">
-        <li>Lead a sustainability-driven marketing campaign</li>
-        <li>Have an impact in my immediate community</li>
-        <li>Make a difference in the world</li>
+        <li><span class="when">2024</span><span><b>Human Research: Social/Behavioral Research</b><br>CITI Program <span class="place">· expires Jan 2027</span></span></li>
         </ul>` },
       { id: "resume", file: "resume.pdf", type: "pdf", body: resumeBody },
       { id: "linkedin", file: "linkedin.exe", type: "exe", body: linkedinBody, linkedin: true }
+    ]},
+    { id: "projects", name: "projects", title: "Projects", note: "CAPSTONE FIRST", wideArea: true, icons: [
+      { id: "capstone", file: "capstone.htm", type: "htm", view: "site", featured: true, wide: true,
+        url: "https://rachel-yj.github.io/capstone/", title: "The Authenticity Gap", kicker: "DCIM CAPSTONE",
+        desc: "My capstone project for the Digital Communication, Information, and Media minor. It's a multimedia project analyzing how consumers really feel about the use of generative AI in marketing, and the gap present between executives' expectations and audience reality.",
+        liner: { COURSE: "DCIM Capstone", SEMESTER: "Fall 2026" } },
+      { id: "aipsychosis", file: "ai_psychosis.htm", type: "htm", view: "site", wide: true,
+        url: "https://aipsychosis.my.canva.site/", title: "AI Psychosis and Sycophancy", kicker: "SELF & SOCIETY IN VIRTUAL CONTEXTS",
+        desc: "With the rise of generative AI tools, a new issue has risen: AI psychosis, which is the psychological deterioration found in individuals after deep engagement with or overreliance on AI chatbots like ChatGPT. This project looks into the phenomenon and its causes, as well as ways to prevent the issue.",
+        liner: { COURSE: "Self &amp; Society in Virtual Contexts", SEMESTER: "Summer 2025" } },
+      { id: "blamegame", file: "the_blame_game.jpg", type: "jpg", view: "image", wide: true,
+        src: "assets/projects/the-blame-game.jpg", alt: "The Blame Game: an infographic on how the media frames pandemics and shapes public perception",
+        title: "The Blame Game", kicker: "STRUCTURE OF INFORMATION",
+        desc: "This is an infographic that examines how the media frames pandemics and shapes public perception, focusing primarily on the rise in anti-vaccination movements.",
+        liner: { COURSE: "Structure of Information, Section 96", SEMESTER: "Spring 2025" } },
+      { id: "aimkt", file: "ai_in_marketing", type: "dir", view: "folder", children: AIM_DECKS,
+        title: "AI in Marketing", liner: { COURSE: AIM_COURSE, SEMESTER: "Fall 2026" },
+        desc: "Semester-long course project utilizing generative AI tools to create sample marketing materials for Alani Nu. Through this project, I learned how to take advantage of new technology to support and enhance marketing efforts such as data analysis, copy creation, visual media creation, and website design. Not affiliated with Alani Nu." }
     ]},
     { id: "interests", name: "interests", title: "Interests", note: "WHO I AM OFF THE CLOCK", icons: [
       { id: "music", file: "music.mp3", type: "mp3", body: `<h3>Music</h3><p>Music is my heart &amp; soul. Here's what I currently have on repeat:</p>
@@ -170,28 +175,6 @@
         <li><span class="when">KLC</span><span><b>Korean Language Club</b><br>Graphics Chair</span></li>
         </ul>` }
     ]},
-    { id: "projects", name: "projects", title: "Projects", note: "CAPSTONE FIRST", wideArea: true, icons: [
-      { id: "capstone", file: "capstone.htm", type: "htm", view: "site", featured: true, wide: true,
-        url: "https://rachel-yj.github.io/capstone/", title: "The Authenticity Gap", kicker: "DCIM CAPSTONE",
-        desc: "A look into how consumers really feel about generative AI in marketing.",
-        liner: { COURSE: "DCIM Capstone", SEMESTER: "Fall 2026", FORMAT: "Multimedia article", TOOLS: "GitHub" } },
-      { id: "aipsychosis", file: "ai_psychosis.htm", type: "htm", view: "site", wide: true,
-        url: "https://aipsychosis.my.canva.site/", title: "AI Psychosis and Sycophancy", kicker: "SELF & SOCIETY IN VIRTUAL CONTEXTS",
-        desc: "A look into the consequences of human-AI interaction and its effects on society going forward.",
-        liner: { COURSE: "Self &amp; Society in Virtual Contexts", SEMESTER: "Summer 2025", TOOLS: "Canva" } },
-      { id: "blamegame", file: "the_blame_game.jpg", type: "jpg", view: "image", wide: true,
-        src: "assets/projects/the-blame-game.jpg", alt: "The Blame Game: an infographic on how the media frames pandemics and shapes public perception",
-        title: "The Blame Game", kicker: "STRUCTURE OF INFORMATION",
-        desc: "An infographic examining how media frames pandemics and shapes public perception.",
-        liner: { COURSE: "Structure of Information, Section 96", SEMESTER: "Spring 2025", TOOLS: "Canva" } },
-      { id: "jukebox", file: "jukebox_blog.htm", type: "htm", view: "site", wide: true,
-        url: "https://rachelyjli.wixsite.com/jukeboxblog", title: "Jukebox Blog", kicker: "BLOG",
-        desc: "A personal blog and exploration of music and passion.",
-        photos: JUKEBOX_PHOTOS,
-        liner: { COURSE: "Strategic Presentation Methods in Digital Media", SEMESTER: "Fall 2025", TOOLS: "Wix" } },
-      { id: "aimkt", file: "ai_in_marketing", type: "dir", view: "folder", children: AIM_DECKS,
-        title: "AI in Marketing", desc: `My Alani Nu slide decks from ${AIM_COURSE}, Fall 2026. Open one to page through it.` }
-    ]},
     { id: "contact", name: "contact", title: "Contact", note: "SAY HI", icons: [
       { id: "contactme", file: "contact.txt", type: "txt", body: `<h3>Contact</h3><p>Want to reach out? Feel free to connect with me:</p><ul class="lines"><li><span class="when">EMAIL</span><span class="email-row"><a href="mailto:rachel.yj.li@gmail.com">rachel.yj.li@gmail.com</a><button type="button" class="tb-btn txt" data-copy="rachel.yj.li@gmail.com">Copy</button></span></li><li><span class="when">LINKEDIN</span><span><a href="${LINKEDIN}" target="_blank" rel="noopener">linkedin.com/in/rachel-y-li</a></span></li></ul>` },
       { id: "li2", file: "linkedin.exe", type: "exe", body: linkedinBody, linkedin: true },
@@ -201,6 +184,7 @@
 
   // ---------- helpers ----------
   const SITE = "SHOWCASE";
+  const TAB = "Rachel Li | Marketing Portfolio";
   const $ = s => document.querySelector(s);
   const pad2 = n => String(n).padStart(2, "0");
   const reduce = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -426,7 +410,7 @@
       showDesk(page);
     }
     paintPlayer();
-    document.title = toHome ? SITE : `${page.title} · ${SITE}`;
+    document.title = toHome ? TAB : `${page.title} | Rachel Li`;
     window.scrollTo({ top: 0, behavior: "instant" });
     if (initial || reduce()) { if (page.id === "about") scrollToAbout(true); return; }
 
@@ -542,7 +526,7 @@
     }
     if (ic.view === "folder") return {
       chrome: `<div class="toolbar"><div class="addr"><span class="k">Address</span><output>C:\\Projects\\${esc(ic.file)}</output></div></div>`,
-      body: `<p>${ic.desc}</p><nav class="folder-grid" data-folder aria-label="${esc(ic.title)}"></nav>`,
+      body: `<p>${ic.desc}</p>${linerHTML(ic.liner)}<nav class="folder-grid" data-folder aria-label="${esc(ic.title)}"></nav>`,
       status: `${ic.children.length} items`
     };
     return { chrome: "", body: ic.body, status: "Done" };
